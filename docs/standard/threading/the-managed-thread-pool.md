@@ -24,7 +24,7 @@ There is only one thread pool per process.
 
 ### Exceptions in thread pool threads
 
-Unhandled exceptions in thread pool threads terminate the process. There are three exceptions to this rule:
+Unhandled exceptions in thread pool threads terminate the process. Exceptions thrown by a task are captured in the task and do not normally terminate the process. However, unhandled exceptions from `async void` methods can terminate the process. There are three exceptions to the rule for unhandled exceptions in thread pool threads:
 
 - A <xref:System.Threading.ThreadAbortException?displayProperty=nameWithType> is thrown in a thread pool thread because <xref:System.Threading.Thread.Abort*?displayProperty=nameWithType> was called. This only applies to .NET Framework. In .NET 5 and later versions, <xref:System.Threading.Thread.Abort*?displayProperty=nameWithType> throws a <xref:System.PlatformNotSupportedException>. For more information, see [SYSLIB0006: Thread.Abort is not supported](../../fundamentals/syslib-diagnostics/syslib0006.md).
 - A <xref:System.AppDomainUnloadedException?displayProperty=nameWithType> is thrown in a thread pool thread because the application domain is being unloaded.
