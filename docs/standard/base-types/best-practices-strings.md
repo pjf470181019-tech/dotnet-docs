@@ -181,7 +181,7 @@ Ordinal search and comparison routines are never affected by the current thread'
 Strings in .NET can contain embedded null characters (and other non-printing characters). One of the clearest differences between ordinal and culture-sensitive comparison (including comparisons that use the invariant culture) concerns the handling of embedded null characters in a string. These characters are ignored when you use the <xref:System.String.Compare*?displayProperty=nameWithType> and <xref:System.String.Equals*?displayProperty=nameWithType> methods to perform culture-sensitive comparisons (including comparisons that use the invariant culture). As a result, strings that contain embedded null characters can be considered equal to strings that don't. Embedded non-printing characters might be skipped for the purpose of string comparison methods, such as <xref:System.String.StartsWith*?displayProperty=nameWithType>.
 
 > [!IMPORTANT]
-> Although string comparison methods disregard embedded null characters, string search methods such as <xref:System.String.Contains*?displayProperty=nameWithType>, <xref:System.String.EndsWith*?displayProperty=nameWithType>, <xref:System.String.IndexOf*?displayProperty=nameWithType>, <xref:System.String.LastIndexOf*?displayProperty=nameWithType>, and <xref:System.String.StartsWith*?displayProperty=nameWithType> do not.
+> The handling of embedded null characters by string search methods such as <xref:System.String.Contains*?displayProperty=nameWithType>, <xref:System.String.EndsWith*?displayProperty=nameWithType>, <xref:System.String.IndexOf*?displayProperty=nameWithType>, <xref:System.String.LastIndexOf*?displayProperty=nameWithType>, and <xref:System.String.StartsWith*?displayProperty=nameWithType> depends on the overload, comparison rules, and globalization implementation. Ordinal searches treat null characters as characters.
 
 The following example performs a culture-sensitive comparison of the string "Aa" with a similar string that contains several embedded null characters between "A" and "a", and shows how the two strings are considered equal:
 
@@ -438,7 +438,7 @@ Because ICU and NLS implement different logic in their linguistic comparers, the
 > [!NOTE]
 > This is not an exhaustive list of affected APIs.
 
-One notable difference is the handling of embedded null and other control characters. When you use a linguistic comparer under NLS, some control characters such as the null character (`\0`) might be treated as ignorable in certain comparison contexts. Under ICU, these characters are treated as actual characters in the string. This can cause `string.IndexOf(string)` to return different results when the search string contains a null character.
+One notable difference is the handling of null characters in linguistic searches. ICU treats the null character (`\0`) as a zero-weight character, whereas NLS locates it at its position in the following `string.IndexOf(string)` example. Under ICU, the example returns `0`, indicating a match at the beginning of the string.
 
 For example, the following code can produce a different answer depending on the current runtime:
 
