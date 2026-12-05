@@ -43,7 +43,7 @@ Defines a proxy server.
 |`bypassonlocal`|Specifies whether the proxy is bypassed for local resources. Local resources include the local server (`http://localhost`, `http://loopback`, or `http://127.0.0.1`) and a URI without a period (`http://webserver`). The default value is `Unspecified`.|
 |`proxyaddress`|Specifies the proxy URI to use.|
 |`scriptLocation`|Specifies the location of the configuration script. Do not use the `bypassonlocal` attribute with this attribute. |
-|`usesystemdefault`|Specifies whether to use system proxy settings. If set to `True`, subsequent attributes will override system proxy settings. The default value is `Unspecified`.|
+|`usesystemdefault`|Specifies whether to use system proxy settings. If set to `True`, explicitly specified proxy attributes override the corresponding system proxy settings. If set to `False`, system proxy settings are not used. The default value is `Unspecified`.|
 
 ### Child Elements
 
